@@ -1,0 +1,42 @@
+---
+sidebar_position: 4.5
+sidebar_label: API reference (from YAML)
+hide_table_of_contents: true
+---
+
+import petstoreYaml from '@site/specs/petstore.yaml';
+
+# API reference (from YAML)
+
+The same Petstore reference as the [API reference](./api-reference.mdx)
+page, but rendered by `<OpenAPIRenderer />` from the spec's YAML text
+instead of a parsed object. `OpenAPIRenderer` parses and validates the text
+with `@scalar/openapi-parser` (installed alongside apiuikit, and loaded only
+when this component runs), resolves its `$ref`s, then renders the same page
+`<OpenAPI />` does.
+
+```mdx
+import petstoreYaml from '@site/specs/petstore.yaml';
+
+<OpenAPIRenderer
+  raw={petstoreYaml}
+  config={{ topOffset: 60 }}
+  onDiagnostics={(diagnostics) => console.log(diagnostics)}
+/>
+```
+
+`@site/specs/petstore.yaml` imports as a string because of a small plugin,
+`plugins/raw-specs.js`, which loads `.yaml` files as plain text. Parser errors
+and warnings go to `onDiagnostics`; here they're logged to the browser
+console.
+
+Parsing happens in the browser, so unlike the other pages on this site, this
+reference isn't in the static HTML: it appears once the page's JavaScript has
+loaded. If you want the content server-rendered, convert the YAML to JSON at
+build time and use `<OpenAPI />` instead.
+
+<OpenAPIRenderer
+  raw={petstoreYaml}
+  config={{ topOffset: 60 }}
+  onDiagnostics={(diagnostics) => console.log(diagnostics)}
+/>

@@ -1,0 +1,280 @@
+---
+sidebar_position: 6
+sidebar_label: All composable components
+---
+
+import petstore from '@site/specs/petstore-full.json';
+import streetlights from '@site/specs/streetlights.json';
+
+# All composable components
+
+Every composable component apiuikit exports, one after the other. Each
+section says what the component is, shows the MDX that renders it, then
+renders it. The full-page `<OpenAPI />` and `<AsyncAPI />` widgets are
+left out. They're on the [API reference](./api-reference.mdx) page.
+
+The OpenAPI examples use the
+[Swagger Petstore](https://petstore3.swagger.io/) document and the AsyncAPI
+examples use the Streetlights document. Both are imported once at the top
+of this file:
+
+```mdx
+import petstore from '@site/specs/petstore-full.json';
+import streetlights from '@site/specs/streetlights.json';
+```
+
+The list sections below pass `layout="stacked"`, which uses the full width
+of the docs column. The default, `"columns"`, reserves a right-hand gutter
+so sections line up with each other in a full-width page.
+
+## OpenAPI
+
+### `OpenAPIInfo`
+
+The document's overview: its title, version, description, contact and
+license links, and tags.
+
+```mdx
+<OpenAPIInfo document={petstore} layout="stacked" />
+```
+
+<OpenAPIInfo document={petstore} layout="stacked" />
+
+### `OpenAPIServers`
+
+The servers the API is available on, from the document's top-level
+`servers`.
+
+```mdx
+<OpenAPIServers document={petstore} layout="stacked" />
+```
+
+<OpenAPIServers document={petstore} layout="stacked" />
+
+### `OpenAPIEndpoints`
+
+A table of every endpoint, grouped by tag. Click a row to open that
+endpoint's details in a side panel.
+
+```mdx
+<OpenAPIEndpoints document={petstore} layout="stacked" />
+```
+
+<OpenAPIEndpoints document={petstore} layout="stacked" />
+
+### `OpenAPIEndpoint`
+
+One endpoint, rendered inline as a card: its parameters, request body,
+responses and code samples. Pick it by `operationId`:
+
+```mdx
+<OpenAPIEndpoint document={petstore} operationId="addPet" />
+```
+
+<OpenAPIEndpoint document={petstore} operationId="addPet" />
+
+Or by `method` and `path`:
+
+```mdx
+<OpenAPIEndpoint document={petstore} method="get" path="/pet/{petId}" />
+```
+
+<OpenAPIEndpoint document={petstore} method="get" path="/pet/{petId}" />
+
+### `OpenAPIWebhooks`
+
+A table of the document's `webhooks`: the requests the API sends to you.
+Like endpoints, a row opens in a side panel.
+
+```mdx
+<OpenAPIWebhooks document={petstore} layout="stacked" />
+```
+
+<OpenAPIWebhooks document={petstore} layout="stacked" />
+
+### `OpenAPIWebhook`
+
+One webhook, rendered inline as a card. `method` is optional when the
+webhook only has one.
+
+```mdx
+<OpenAPIWebhook document={petstore} name="newPet" />
+```
+
+<OpenAPIWebhook document={petstore} name="newPet" />
+
+## AsyncAPI
+
+### `AsyncAPIInfo`
+
+The document's overview: title, version, description, and links.
+
+```mdx
+<AsyncAPIInfo document={streetlights} layout="stacked" />
+```
+
+<AsyncAPIInfo document={streetlights} layout="stacked" />
+
+### `AsyncAPIServers`
+
+The brokers the API connects to, with their protocols and security.
+
+```mdx
+<AsyncAPIServers document={streetlights} layout="stacked" />
+```
+
+<AsyncAPIServers document={streetlights} layout="stacked" />
+
+### `AsyncAPIOperations`
+
+A table of every operation, each one something the application sends or
+receives. Click a row to open it in a side panel.
+
+```mdx
+<AsyncAPIOperations document={streetlights} layout="stacked" />
+```
+
+<AsyncAPIOperations document={streetlights} layout="stacked" />
+
+### `AsyncAPIOperation`
+
+One operation, rendered inline as a card, with its messages, bindings and
+code samples.
+
+```mdx
+<AsyncAPIOperation document={streetlights} operationId="turnOn" />
+```
+
+<AsyncAPIOperation document={streetlights} operationId="turnOn" />
+
+### `AsyncAPIMessages`
+
+A table of the messages under `components.messages`. Expand a row to see
+its payload and headers.
+
+```mdx
+<AsyncAPIMessages document={streetlights} layout="stacked" />
+```
+
+<AsyncAPIMessages document={streetlights} layout="stacked" />
+
+### `AsyncAPIMessage`
+
+One message, rendered inline with its payload and headers open.
+
+```mdx
+<AsyncAPIMessage document={streetlights} messageId="turnOnOff" />
+```
+
+<AsyncAPIMessage document={streetlights} messageId="turnOnOff" />
+
+## Schemas
+
+These work with both specs: they only read `components.schemas`, which has
+the same shape in OpenAPI and AsyncAPI documents.
+
+### `Schemas`
+
+Every schema in the document, each an expandable tree of its properties.
+
+```mdx
+<Schemas document={petstore} layout="stacked" />
+```
+
+<Schemas document={petstore} layout="stacked" />
+
+### `Schema`
+
+One schema, as the same card `Schemas` shows for it.
+
+```mdx
+<Schema document={petstore} name="Order" />
+```
+
+<Schema document={petstore} name="Order" />
+
+### `AsyncAPISchemas` and `OpenAPISchemas`
+
+Deprecated aliases of `Schemas`, kept from before the two were merged. They
+render exactly what `Schemas` does. Use `Schemas` in new code.
+
+```mdx
+<AsyncAPISchemas document={streetlights} layout="stacked" />
+<OpenAPISchemas document={petstore} layout="stacked" />
+```
+
+<AsyncAPISchemas document={streetlights} layout="stacked" />
+
+<OpenAPISchemas document={petstore} layout="stacked" />
+
+## Providers
+
+Every section above was given its own `document`, so each one resolved the
+document by itself. To combine several sections, put them inside a
+provider instead. It resolves the document once, applies one `config` to
+everything inside it, and lets you put your own content between the
+sections.
+
+### `OpenAPIProvider`
+
+```mdx
+<OpenAPIProvider document={petstore}>
+  <OpenAPIServers layout="stacked" />
+  <OpenAPIEndpoint operationId="getInventory" />
+</OpenAPIProvider>
+```
+
+<OpenAPIProvider document={petstore}>
+  <OpenAPIServers layout="stacked" />
+  <OpenAPIEndpoint operationId="getInventory" />
+</OpenAPIProvider>
+
+### `AsyncAPIProvider`
+
+```mdx
+<AsyncAPIProvider document={streetlights}>
+  <AsyncAPIOperation operationId="dimLight" />
+  <Schema name="lightMeasuredPayload" />
+</AsyncAPIProvider>
+```
+
+<AsyncAPIProvider document={streetlights}>
+  <AsyncAPIOperation operationId="dimLight" />
+  <Schema name="lightMeasuredPayload" />
+</AsyncAPIProvider>
+
+## Schema building blocks
+
+Lower-level pieces for building your own layouts. They have no `document`
+prop and must be rendered inside a provider, which they use to resolve
+`$ref`s.
+
+### `SchemaTree`
+
+A schema's properties as an expandable tree. Pass any JSON Schema object.
+`$ref`s in it resolve against the provider's document.
+
+```mdx
+<OpenAPIProvider document={petstore}>
+  <SchemaTree schema={petstore.components.schemas.Pet} rootName="Pet" />
+</OpenAPIProvider>
+```
+
+<OpenAPIProvider document={petstore}>
+  <SchemaTree schema={petstore.components.schemas.Pet} rootName="Pet" />
+</OpenAPIProvider>
+
+### `SchemaTab`
+
+A schema with Example, Schema and JSON tabs, the view used for request
+bodies and message payloads.
+
+```mdx
+<OpenAPIProvider document={petstore}>
+  <SchemaTab schema={petstore.components.schemas.User} label="User" />
+</OpenAPIProvider>
+```
+
+<OpenAPIProvider document={petstore}>
+  <SchemaTab schema={petstore.components.schemas.User} label="User" />
+</OpenAPIProvider>

@@ -1,0 +1,27 @@
+---
+sidebar_position: 1
+---
+
+# apiuikit in Docusaurus
+
+This site embeds [apiuikit](https://apiuikit.com) components in ordinary
+Docusaurus MDX pages. Every page is server-rendered at build time, so the
+endpoint and schema content is in the static HTML before any JavaScript runs.
+
+There are two ways to use the components:
+
+- **Import them in the page**, like any React component. The
+  [plain import](./plain-import.mdx) page does this.
+- **Register them once** in `src/theme/MDXComponents.tsx`, so they're
+  available in every `.mdx` file without an import. The rest of the pages use
+  this, with a small wrapper that makes apiuikit follow the site's
+  light/dark toggle.
+
+| Page | Shows |
+| --- | --- |
+| [Petstore guide](./petstore-guide.mdx) | Single endpoints and a schema between paragraphs of prose |
+| [Streetlights events](./streetlights-events.mdx) | AsyncAPI operations and messages |
+| [API reference](./api-reference.mdx) | The full `<OpenAPI />` reference inside a docs page |
+| [API reference (from YAML)](./api-reference-from-yaml.mdx) | The same reference from a YAML file, parsed in the browser by `<OpenAPIRenderer />` |
+| [Plain import](./plain-import.mdx) | Importing straight from `apiuikit`, no setup |
+| [All composable components](./all-components.mdx) | Every composable component apiuikit exports, one after another, each with the MDX that renders it |

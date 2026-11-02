@@ -1,0 +1,13 @@
+---
+sidebar_position: 4
+hide_table_of_contents: true
+---
+
+import petstore from '@site/specs/petstore.json';
+
+# API reference
+
+The complete Petstore reference, rendered by `<OpenAPI />`. `topOffset` keeps
+apiuikit's sticky elements below Docusaurus's 60px navbar.
+
+<OpenAPI openapi={petstore} config={{ topOffset: 60 }} />

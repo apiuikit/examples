@@ -1,0 +1,31 @@
+---
+sidebar_position: 2
+---
+
+import petstore from '@site/specs/petstore.json';
+
+# Petstore guide
+
+The Petstore API lets you manage the pets in a store. This guide walks
+through the two calls most integrations start with. The endpoint cards below
+come from the same OpenAPI document as the [full reference](./api-reference.mdx).
+
+## Listing pets
+
+Start by fetching the pets that are already in the store. Results are
+paginated, so pass `limit` to control the page size.
+
+<OpenAPIEndpoint document={petstore} operationId="listPets" />
+
+## Adding a pet
+
+To add a pet, send its name, and optionally a tag, in the request body. The
+response is the created pet, including the `id` the store assigned to it.
+
+<OpenAPIEndpoint document={petstore} operationId="createPet" />
+
+## The Pet object
+
+Both calls return `Pet` objects:
+
+<Schema document={petstore} name="Pet" />

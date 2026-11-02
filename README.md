@@ -5,6 +5,7 @@ Real-world demos of [APIUIKit](https://apiuikit.com), the React component librar
 | Example | What it shows | Live |
 | --- | --- | --- |
 | [`swell-demo`](./swell-demo) | A fictional surf-forecast app whose developer guide mixes its own React components with `<OpenAPIEndpoint />` cards, plus full `<OpenAPI />` reference pages inside the site's layout. Built on the free [Open-Meteo](https://open-meteo.com) API. | [swell-demo.examples.apiuikit.com](https://swell-demo.examples.apiuikit.com) |
+| [`docusaurus-demo`](./docusaurus-demo) | A Docusaurus site whose MDX pages mix prose with `<OpenAPIEndpoint />`, `<AsyncAPIOperation />` and `<Schema />`, plus a full `<OpenAPI />` reference page. The components follow the site's dark mode toggle. | Not deployed yet |
 
 ## Running an example
 

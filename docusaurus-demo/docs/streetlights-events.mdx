@@ -1,0 +1,25 @@
+---
+sidebar_position: 3
+---
+
+import streetlights from '@site/specs/streetlights.json';
+
+# Streetlights events
+
+The Streetlights API is event-driven, described by an AsyncAPI document. The
+same MDX approach works for its operations and messages.
+
+## Light measurements
+
+Each streetlight publishes a measurement whenever its sensor reads a new
+lumens value:
+
+<AsyncAPIOperation document={streetlights} operationId="receiveLightMeasurement" />
+
+The payload of that event:
+
+<AsyncAPIMessage document={streetlights} messageId="lightMeasured" />
+
+## Dimming a light
+
+<AsyncAPIOperation document={streetlights} operationId="dimLight" />
