@@ -9,17 +9,19 @@ import petstore from '@site/specs/petstore.json';
 # Plain import
 
 This page imports straight from `apiuikit`, with no wrapper and no
-`MDXComponents` registration. That's all you need. The one difference from
-the other pages is that this endpoint keeps apiuikit's default light theme
-when you switch the site to dark mode, because nothing tells it about the
-site's color mode.
+`MDXComponents` registration. That's all you need to get a card on a page.
 
 ```mdx
 import 'apiuikit/style.css';
 import { OpenAPIEndpoint } from 'apiuikit';
 import petstore from '@site/specs/petstore.json';
 
-<OpenAPIEndpoint document={petstore} operationId="deletePet" />
+<OpenAPIEndpoint document={petstore} operationId="findPetsByStatus" />
 ```
 
-<OpenAPIEndpoint document={petstore} operationId="deletePet" />
+<OpenAPIEndpoint document={petstore} operationId="findPetsByStatus" />
+
+Now switch the site to dark mode. This card stays light, and it uses
+apiuikit's default colors, because nothing tells it about the site around it.
+The cards in the [guide](./petstore-guide.mdx) go through the wrapper in
+`src/components/apiuikit.tsx`, which fixes both.

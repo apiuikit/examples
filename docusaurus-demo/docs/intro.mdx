@@ -5,23 +5,27 @@ sidebar_position: 1
 # apiuikit in Docusaurus
 
 This site embeds [apiuikit](https://apiuikit.com) components in ordinary
-Docusaurus MDX pages. Every page is server-rendered at build time, so the
-endpoint and schema content is in the static HTML before any JavaScript runs.
+Docusaurus MDX pages. Every page except the YAML one is server-rendered at
+build time, so the endpoint and schema content is in the static HTML before
+any JavaScript runs.
 
-There are two ways to use the components:
-
-- **Import them in the page**, like any React component. The
-  [plain import](./plain-import.mdx) page does this.
-- **Register them once** in `src/theme/MDXComponents.tsx`, so they're
-  available in every `.mdx` file without an import. The rest of the pages use
-  this, with a small wrapper that makes apiuikit follow the site's
-  light/dark toggle.
+**Start with the [guide](./petstore-guide.mdx).** It's a normal Markdown page,
+with admonitions and tabs, that has live endpoint cards between its paragraphs.
 
 | Page | Shows |
 | --- | --- |
-| [Petstore guide](./petstore-guide.mdx) | Single endpoints and a schema between paragraphs of prose |
-| [Streetlights events](./streetlights-events.mdx) | AsyncAPI operations and messages |
+| [Guide: order a pet](./petstore-guide.mdx) | Endpoints, a webhook and a schema between paragraphs, admonitions and tabs |
+| [Streetlights events](./streetlights-events.mdx) | The same for an event-driven API: AsyncAPI operations and messages |
 | [API reference](./api-reference.mdx) | The full `<OpenAPI />` reference inside a docs page |
 | [API reference (from YAML)](./api-reference-from-yaml.mdx) | The same reference from a YAML file, parsed in the browser by `<OpenAPIRenderer />` |
-| [Plain import](./plain-import.mdx) | Importing straight from `apiuikit`, no setup |
-| [All composable components](./all-components.mdx) | Every composable component apiuikit exports, one after another, each with the MDX that renders it |
+| [Plain import](./plain-import.mdx) | Importing straight from `apiuikit`, with no setup |
+| [All composable components](./all-components.mdx) | Every composable component apiuikit exports, each with the MDX that renders it |
+
+## How it's wired
+
+Two files do the work:
+
+- `src/components/apiuikit.tsx` wraps each component, so it follows the
+  navbar's light/dark toggle and uses the site's colors.
+- `src/theme/MDXComponents.tsx` registers the wrapped components, so every
+  `.mdx` file can use them without an import.

@@ -1,31 +1,85 @@
 ---
 sidebar_position: 2
+sidebar_label: "Guide: order a pet"
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 import petstore from '@site/specs/petstore.json';
 
-# Petstore guide
+# Order a pet
 
-The Petstore API lets you manage the pets in a store. This guide walks
-through the two calls most integrations start with. The endpoint cards below
-come from the same OpenAPI document as the [full reference](./api-reference.mdx).
+This guide takes you from an empty screen to a placed order in three calls.
+It uses the public [Swagger Petstore](https://petstore3.swagger.io/), so you
+can press **Try It Out** on any endpoint below and get a real response.
 
-## Listing pets
+## 1. Find a pet
 
-Start by fetching the pets that are already in the store. Results are
-paginated, so pass `limit` to control the page size.
+Start with the pets that are for sale. Ask for `available`, because the other
+two statuses are pets somebody else already has.
 
-<OpenAPIEndpoint document={petstore} operationId="listPets" />
+<OpenAPIEndpoint document={petstore} operationId="findPetsByStatus" />
 
-## Adding a pet
+:::tip[Keep the `id`]
 
-To add a pet, send its name, and optionally a tag, in the request body. The
-response is the created pet, including the `id` the store assigned to it.
+It's the only field you need from this response. The next two calls
+both take it.
 
-<OpenAPIEndpoint document={petstore} operationId="createPet" />
+:::
 
-## The Pet object
+## 2. Check it's still there
 
-Both calls return `Pet` objects:
+Lists go stale. Fetch the pet again right before you order it, and stop if
+`status` is no longer `available`.
 
-<Schema document={petstore} name="Pet" />
+<OpenAPIEndpoint document={petstore} operationId="getPetById" />
+
+## 3. Place the order
+
+Send the pet's `id` as `petId`, with a `quantity` of 1.
+
+<OpenAPIEndpoint document={petstore} operationId="placeOrder" />
+
+:::warning[The Petstore is a shared sandbox]
+
+Anyone can read, change or delete what you create here. Don't send real
+customer data.
+
+:::
+
+## 4. Follow the order
+
+You can ask for the order's status, or have the store tell you about new
+orders.
+
+<Tabs>
+  <TabItem value="poll" label="Ask for it" default>
+
+Good enough for a script. Call this whenever you need the current `status`.
+
+<OpenAPIEndpoint document={petstore} operationId="getOrderById" />
+
+  </TabItem>
+  <TabItem value="webhook" label="Get a webhook">
+
+Better for a server. The store sends this request to your URL each time an
+order is placed. (The public Petstore doesn't send webhooks. We added this one
+to the spec to show what it looks like.)
+
+<OpenAPIWebhook
+  document={petstore}
+  name="orderPlaced"
+  config={{ show: { codeSamples: false } }}
+/>
+
+  </TabItem>
+</Tabs>
+
+## The Order object
+
+Steps 3 and 4 all use the same object:
+
+<Schema document={petstore} name="Order" />
+
+Looking for something else? The [API reference](./api-reference.mdx) has every
+endpoint, generated from the same file as the cards on this page.
